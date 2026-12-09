@@ -54,15 +54,8 @@ private val Dim = Color(0xFF8A8A8A)
 fun PomodoroScreen() {
     val context = LocalContext.current
     refreshTick()
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var askStart by remember { mutableStateOf(false) }
     var askStop by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(250)
-            now = System.currentTimeMillis()
-        }
-    }
 
     val phase = Pomodoro.phase
 
@@ -80,7 +73,7 @@ fun PomodoroScreen() {
         if (phase == Phase.IDLE) {
             SetupView(onStart = ::start)
         } else {
-            RunningView(now = now, onStop = ::stop)
+            RunningView(onStop = ::stop)
         }
     }
 
@@ -231,8 +224,15 @@ private fun PhaseChip(label: String, selected: Boolean, onClick: () -> Unit) {
 
 /** Con el pomodoro en marcha: el reloj grande es lo principal. */
 @Composable
-private fun RunningView(now: Long, onStop: () -> Unit) {
+private fun RunningView(onStop: () -> Unit) {
     val context = LocalContext.current
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(200)
+            now = System.currentTimeMillis()
+        }
+    }
     val phase = Pomodoro.phase
     val running = Prefs.running
     val remaining = Pomodoro.remainingMs(now)

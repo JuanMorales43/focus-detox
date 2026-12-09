@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filter
 
 /**
  * Rueda de numeros que gira en bucle, como el temporizador del reloj de Samsung.
@@ -55,12 +54,11 @@ fun WheelPicker(
         }
     }
 
-    // Avisar el valor elegido cuando la rueda se detiene
+    // Avisar el valor del centro en cuanto cambia, incluso mientras la rueda gira
     LaunchedEffect(state) {
-        snapshotFlow { state.isScrollInProgress to centerIndex }
-            .filter { !it.first }
+        snapshotFlow { centerIndex }
             .distinctUntilChanged()
-            .collect { (_, idx) -> onChange(range.first + idx % size) }
+            .collect { idx -> onChange(range.first + idx % size) }
     }
 
     // Si el valor cambia desde afuera (por ejemplo, el limite de 90 minutos), mover la rueda

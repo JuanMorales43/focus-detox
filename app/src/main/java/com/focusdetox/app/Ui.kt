@@ -75,7 +75,7 @@ fun FocusTheme(content: @Composable () -> Unit) {
  */
 @Composable
 fun refreshTick(): Int {
-    val v by Prefs.version.collectAsState()
+    val v = Prefs.version
     var resumes by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
         resumes++

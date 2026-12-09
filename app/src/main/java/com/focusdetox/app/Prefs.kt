@@ -2,21 +2,22 @@ package com.focusdetox.app
 
 import android.content.Context
 import android.content.SharedPreferences
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import androidx.compose.runtime.mutableIntStateOf
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
 /** Toda la configuracion y el estado de la app, guardados en el telefono. */
 object Prefs {
     private lateinit var sp: SharedPreferences
-    private val _version = MutableStateFlow(0)
-
-    /** Cambia cada vez que se guarda algo; la interfaz lo observa para refrescarse. */
-    val version: StateFlow<Int> = _version
+    /**
+     * Cambia cada vez que se guarda algo. Toda lectura de un ajuste lo lee tambien, asi la
+     * pantalla que muestra ese ajuste se redibuja al instante cuando cambia.
+     */
+    private val versionState = mutableIntStateOf(0)
+    val version: Int get() = versionState.intValue
 
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        _version.value = _version.value + 1
+        versionState.intValue = versionState.intValue + 1
     }
 
     fun init(context: Context) {
@@ -29,7 +30,10 @@ object Prefs {
         get: (SharedPreferences) -> T,
         put: (SharedPreferences.Editor, T) -> Unit,
     ) = object : ReadWriteProperty<Any?, T> {
-        override fun getValue(thisRef: Any?, property: KProperty<*>): T = get(sp)
+        override fun getValue(thisRef: Any?, property: KProperty<*>): T {
+            versionState.intValue
+            return get(sp)
+        }
         override fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
             val e = sp.edit()
             put(e, value)
