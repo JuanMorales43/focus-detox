@@ -55,19 +55,12 @@ object Prefs {
     )
 
     // Modos
-    var workMode by bool("work_mode", false)
     var detoxMode by bool("detox_mode", false)
 
-    // Que hace el modo trabajo
-    var workGrayscale by bool("work_gray", true)
-    var workBlockApps by bool("work_block", true)
-    var unblockOnBreak by bool("unblock_break", true)
 
     // Que hace el modo detox
     var detoxGrayscale by bool("detox_gray", true)
-    var detoxBlockApps by bool("detox_block", false)
 
-    var blockedApps by strList("blocked_apps")
     var detoxApps by strList("detox_apps")
 
     // Pomodoro: configuracion

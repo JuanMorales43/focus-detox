@@ -12,7 +12,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.layout.Box
@@ -45,7 +44,6 @@ private data class Tab(val label: String, val icon: ImageVector)
 
 private val tabs = listOf(
     Tab("Pomodoro", Icons.Filled.PlayArrow),
-    Tab("Trabajo", Icons.Filled.Lock),
     Tab("Detox", Icons.Filled.Home),
     Tab("Permisos", Icons.Filled.Settings),
 )
@@ -82,8 +80,7 @@ fun MainScreen() {
         Box(Modifier.padding(pad)) {
             when (tab) {
                 0 -> PomodoroScreen()
-                1 -> WorkScreen()
-                2 -> DetoxScreen()
+                1 -> DetoxScreen()
                 else -> SetupScreen()
             }
         }

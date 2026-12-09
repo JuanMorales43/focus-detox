@@ -73,15 +73,7 @@ fun SetupScreen() {
             if (Build.VERSION.SDK_INT >= 33) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
 
-        PermissionItem(
-            "Bloqueo de apps (Accesibilidad)", Blocker.isServiceEnabled(context),
-            "En Accesibilidad entra a \"Aplicaciones instaladas\", toca \"Focus Detox: bloqueo de apps\" y activalo. " +
-                "Si Android dice que es un ajuste restringido, mira la guia (Ajustes > Aplicaciones > Focus Detox > " +
-                "menu de tres puntos > Permitir ajustes restringidos).",
-            "Abrir Accesibilidad",
-        ) { openIntent(context, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
-
-        Section("Blanco y negro") {
+        Section("Blanco y negro (solo modo detox)") {
             val ok = Grayscale.hasPermission(context)
             Text(
                 if (ok) "Listo" else "Falta",
@@ -89,7 +81,7 @@ fun SetupScreen() {
                 style = MaterialTheme.typography.bodyLarge,
             )
             Hint(
-                "Android no deja que una app cambie la pantalla a blanco y negro sin un permiso especial que " +
+                "Solo hace falta si quieres el inicio minimalista en blanco y negro. Android no deja que una app cambie la pantalla a blanco y negro sin un permiso especial que " +
                     "solo se da desde un computador, una unica vez. Conecta el telefono por USB con la depuracion " +
                     "USB activada y ejecuta este comando (la guia explica paso a paso):"
             )

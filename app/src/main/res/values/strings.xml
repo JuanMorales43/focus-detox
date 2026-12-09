@@ -1,5 +1,3 @@
 <resources>
     <string name="app_name">Focus Detox</string>
-    <string name="blocker_label">Focus Detox: bloqueo de apps</string>
-    <string name="blocker_description">Permite que Focus Detox cierre las apps que elegiste bloquear mientras el modo trabajo o el modo detox están activos. No lee ni guarda lo que escribes ni el contenido de las pantallas; solo detecta qué app se abrió.</string>
 </resources>

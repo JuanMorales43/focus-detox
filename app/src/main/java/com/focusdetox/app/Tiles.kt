@@ -12,7 +12,6 @@ import android.service.quicksettings.TileService
 object Tiles {
     fun refresh(c: Context) {
         try {
-            TileService.requestListeningState(c, ComponentName(c, WorkTile::class.java))
             TileService.requestListeningState(c, ComponentName(c, DetoxTile::class.java))
         } catch (_: Exception) {
         }
@@ -39,11 +38,6 @@ abstract class ModeTile : TileService() {
         t.state = if (isOn()) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         t.updateTile()
     }
-}
-
-class WorkTile : ModeTile() {
-    override fun isOn() = Prefs.workMode
-    override fun toggle() = Modes.setWork(this, !Prefs.workMode)
 }
 
 class DetoxTile : ModeTile() {

@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +25,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+
+@Composable
+fun ModeHeader(title: String, on: Boolean, description: String, onToggle: () -> Unit) {
+    Section(title) {
+        Text(if (on) "Activado" else "Desactivado", style = MaterialTheme.typography.headlineSmall)
+        Hint(description)
+        Spacer(Modifier.height(8.dp))
+        if (on) {
+            OutlinedButton(onClick = onToggle, modifier = Modifier.fillMaxWidth()) { Text("Desactivar") }
+        } else {
+            Button(onClick = onToggle, modifier = Modifier.fillMaxWidth()) { Text("Activar") }
+        }
+    }
+}
 
 @Composable
 fun rememberHomeRoleRequest(): () -> Unit {
@@ -90,11 +106,6 @@ fun DetoxScreen() {
                 "Blanco y negro", Prefs.detoxGrayscale,
                 warning = if (!Grayscale.hasPermission(context)) "Falta un permiso de una sola vez. Ver pestaña Permisos." else null,
             ) { Prefs.detoxGrayscale = it; if (Prefs.detoxMode) Modes.apply(context) }
-            SwitchRow(
-                "Bloquear tambien las apps de la lista de bloqueo",
-                Prefs.detoxBlockApps,
-                subtitle = "Usa la misma lista que el modo trabajo.",
-            ) { Prefs.detoxBlockApps = it }
         }
 
         if (isHome) {
