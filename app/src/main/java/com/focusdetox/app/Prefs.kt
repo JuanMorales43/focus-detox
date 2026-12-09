@@ -62,8 +62,9 @@ object Prefs {
     var detoxApps by strList("detox_apps")
 
     // Pomodoro: configuracion
-    var workMin by int("work_min", 25)
-    var shortMin by int("short_min", 5)
+    // Duracion de cada bloque en segundos (maximo 90 minutos)
+    var workSec by int("work_sec", 25 * 60)
+    var breakSec by int("break_sec", 5 * 60)
     var autoStart by bool("auto_start", true)
     var askSamsungMode by bool("ask_samsung_mode", true)
 

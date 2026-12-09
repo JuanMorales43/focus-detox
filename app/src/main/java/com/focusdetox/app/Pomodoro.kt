@@ -32,10 +32,13 @@ object Pomodoro {
 
     fun isBreak() = phase == Phase.BREAK
 
-    fun durationMs(p: Phase): Long = 60_000L * when (p) {
-        Phase.WORK, Phase.IDLE -> Prefs.workMin
-        Phase.BREAK -> Prefs.shortMin
-    }
+    const val MAX_SEC = 90 * 60
+    const val MIN_SEC = 10
+
+    fun durationMs(p: Phase): Long = 1000L * when (p) {
+        Phase.WORK, Phase.IDLE -> Prefs.workSec
+        Phase.BREAK -> Prefs.breakSec
+    }.coerceIn(MIN_SEC, MAX_SEC)
 
     fun remainingMs(now: Long = System.currentTimeMillis()): Long = when {
         phase == Phase.IDLE -> durationMs(Phase.WORK)
