@@ -4,9 +4,8 @@ import android.content.Context
 
 /** Enciende y apaga los modos y aplica sus efectos (blanco y negro, No molestar). */
 object Modes {
-    fun setWork(c: Context, on: Boolean, byPomodoro: Boolean = false) {
+    fun setWork(c: Context, on: Boolean) {
         Prefs.workMode = on
-        Prefs.workByPomodoro = on && byPomodoro
         apply(c)
     }
 
@@ -25,7 +24,8 @@ object Modes {
             Prefs.grayOwned = false
         }
 
-        if (Prefs.workMode && Prefs.workDnd) Dnd.enable(c) else Dnd.disable(c)
+        // Versiones anteriores manejaban el No molestar: si quedo encendido por la app, se restaura.
+        Dnd.disable(c)
 
         Tiles.refresh(c)
     }

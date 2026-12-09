@@ -74,12 +74,6 @@ fun SetupScreen() {
         }
 
         PermissionItem(
-            "No molestar", Dnd.hasAccess(context),
-            "Para encender y apagar el No molestar con tus excepciones. Busca Focus Detox en la lista y activalo.",
-            "Abrir ajuste",
-        ) { openIntent(context, Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
-
-        PermissionItem(
             "Bloqueo de apps (Accesibilidad)", Blocker.isServiceEnabled(context),
             "En Accesibilidad entra a \"Aplicaciones instaladas\", toca \"Focus Detox: bloqueo de apps\" y activalo. " +
                 "Si Android dice que es un ajuste restringido, mira la guia (Ajustes > Aplicaciones > Focus Detox > " +

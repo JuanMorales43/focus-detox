@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -21,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -37,6 +40,8 @@ fun PomodoroScreen() {
     val context = LocalContext.current
     refreshTick()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var askStart by remember { mutableStateOf(false) }
+    var askStop by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         while (true) {
             delay(250)
@@ -74,20 +79,23 @@ fun PomodoroScreen() {
             if (running) {
                 Button(onClick = { Pomodoro.pause(context) }) { Text("Pausar") }
             } else {
-                Button(onClick = { Pomodoro.startOrResume(context) }) {
+                Button(onClick = {
+                    if (phase == Phase.IDLE && Prefs.askSamsungMode) askStart = true else Pomodoro.startOrResume(context)
+                }) {
                     Text(if (phase == Phase.IDLE) "Empezar" else "Continuar")
                 }
             }
             OutlinedButton(onClick = { Pomodoro.skip(context) }, enabled = phase != Phase.IDLE) { Text("Saltar") }
-            OutlinedButton(onClick = { Pomodoro.stop(context) }, enabled = phase != Phase.IDLE) { Text("Detener") }
+            OutlinedButton(onClick = {
+                Pomodoro.stop(context)
+                if (Prefs.askSamsungMode) askStop = true
+            }, enabled = phase != Phase.IDLE) { Text("Detener") }
         }
         Spacer(Modifier.height(16.dp))
 
         Section("Tiempos") {
             NumberRow("Trabajo", Prefs.workMin, 1..180, "min") { Prefs.workMin = it }
-            NumberRow("Descanso corto", Prefs.shortMin, 1..60, "min") { Prefs.shortMin = it }
-            NumberRow("Descanso largo", Prefs.longMin, 1..120, "min") { Prefs.longMin = it }
-            NumberRow("Descanso largo cada", Prefs.cycles, 1..12, "blq") { Prefs.cycles = it }
+            NumberRow("Descanso", Prefs.shortMin, 1..60, "min") { Prefs.shortMin = it }
             Hint("Los cambios aplican desde el siguiente bloque.")
         }
         Section("Comportamiento") {
@@ -97,11 +105,52 @@ fun PomodoroScreen() {
                 subtitle = "Si lo apagas, al terminar cada bloque espera a que toques Continuar.",
             ) { Prefs.autoStart = it }
             SwitchRow(
-                "Activar el modo trabajo con el pomodoro",
-                Prefs.linkWork,
-                subtitle = "Al empezar se enciende el modo trabajo, y al tocar Detener se apaga.",
-            ) { Prefs.linkWork = it }
+                "Recordarme el modo Trabajo de Samsung",
+                Prefs.askSamsungMode,
+                subtitle = "Al empezar te pide encenderlo, y al detener te recuerda apagarlo.",
+            ) { Prefs.askSamsungMode = it }
         }
         Spacer(Modifier.fillMaxWidth().height(24.dp))
+    }
+
+    if (askStart) {
+        AlertDialog(
+            onDismissRequest = { askStart = false },
+            title = { Text("Activa el modo Trabajo") },
+            text = {
+                Text(
+                    "Antes de empezar, enciende tu modo Trabajo de Samsung. Lo mas rapido: desliza dos veces " +
+                        "desde arriba y toca Modos > Trabajo. Tambien puedes abrir Modos desde aqui."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    askStart = false
+                    Pomodoro.startOrResume(context)
+                }) { Text("Ya esta, empezar") }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    askStart = false
+                    Pomodoro.startOrResume(context)
+                    SamsungModes.open(context)
+                }) { Text("Abrir Modos y empezar") }
+            },
+        )
+    }
+
+    if (askStop) {
+        AlertDialog(
+            onDismissRequest = { askStop = false },
+            title = { Text("Pomodoro detenido") },
+            text = { Text("Recuerda apagar el modo Trabajo de Samsung si ya terminaste.") },
+            confirmButton = { TextButton(onClick = { askStop = false }) { Text("Listo") } },
+            dismissButton = {
+                TextButton(onClick = {
+                    askStop = false
+                    SamsungModes.open(context)
+                }) { Text("Abrir Modos") }
+            },
+        )
     }
 }

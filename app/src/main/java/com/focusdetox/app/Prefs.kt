@@ -56,15 +56,12 @@ object Prefs {
 
     // Modos
     var workMode by bool("work_mode", false)
-    var workByPomodoro by bool("work_by_pomodoro", false)
     var detoxMode by bool("detox_mode", false)
 
     // Que hace el modo trabajo
     var workGrayscale by bool("work_gray", true)
-    var workDnd by bool("work_dnd", true)
     var workBlockApps by bool("work_block", true)
     var unblockOnBreak by bool("unblock_break", true)
-    var allowRepeatCallers by bool("repeat_callers", true)
 
     // Que hace el modo detox
     var detoxGrayscale by bool("detox_gray", true)
@@ -76,10 +73,8 @@ object Prefs {
     // Pomodoro: configuracion
     var workMin by int("work_min", 25)
     var shortMin by int("short_min", 5)
-    var longMin by int("long_min", 15)
-    var cycles by int("cycles", 4)
     var autoStart by bool("auto_start", true)
-    var linkWork by bool("link_work", true)
+    var askSamsungMode by bool("ask_samsung_mode", true)
 
     // Pomodoro: estado
     var phase by str("phase", "IDLE")

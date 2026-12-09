@@ -17,8 +17,7 @@ import kotlin.math.max
 enum class Phase(val label: String) {
     IDLE("Listo para empezar"),
     WORK("Trabajo"),
-    SHORT_BREAK("Descanso corto"),
-    LONG_BREAK("Descanso largo"),
+    BREAK("Descanso"),
 }
 
 object Pomodoro {
@@ -31,12 +30,11 @@ object Pomodoro {
     val phase: Phase
         get() = runCatching { Phase.valueOf(Prefs.phase) }.getOrDefault(Phase.IDLE)
 
-    fun isBreak() = phase == Phase.SHORT_BREAK || phase == Phase.LONG_BREAK
+    fun isBreak() = phase == Phase.BREAK
 
     fun durationMs(p: Phase): Long = 60_000L * when (p) {
         Phase.WORK, Phase.IDLE -> Prefs.workMin
-        Phase.SHORT_BREAK -> Prefs.shortMin
-        Phase.LONG_BREAK -> Prefs.longMin
+        Phase.BREAK -> Prefs.shortMin
     }
 
     fun remainingMs(now: Long = System.currentTimeMillis()): Long = when {
@@ -58,9 +56,6 @@ object Pomodoro {
         Prefs.running = true
         schedule(c)
         showOngoing(c)
-        if (p == Phase.WORK && Prefs.linkWork && !Prefs.workMode) {
-            Modes.setWork(c, true, byPomodoro = true)
-        }
     }
 
     fun pause(c: Context) {
@@ -85,7 +80,6 @@ object Pomodoro {
         Prefs.running = false
         Prefs.completed = 0
         c.getSystemService(NotificationManager::class.java).cancel(Notifs.ID_TIMER)
-        if (Prefs.workByPomodoro && Prefs.workMode) Modes.setWork(c, false)
     }
 
     fun skip(c: Context) {
@@ -113,7 +107,7 @@ object Pomodoro {
         val current = phase
         val next = if (current == Phase.WORK) {
             Prefs.completed = Prefs.completed + 1
-            if (Prefs.completed % max(1, Prefs.cycles) == 0) Phase.LONG_BREAK else Phase.SHORT_BREAK
+            Phase.BREAK
         } else {
             Phase.WORK
         }
