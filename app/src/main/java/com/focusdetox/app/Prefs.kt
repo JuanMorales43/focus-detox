@@ -58,8 +58,6 @@ object Prefs {
     var detoxMode by bool("detox_mode", false)
 
 
-    // Que hace el modo detox
-    var detoxGrayscale by bool("detox_gray", true)
 
     var detoxApps by strList("detox_apps")
 

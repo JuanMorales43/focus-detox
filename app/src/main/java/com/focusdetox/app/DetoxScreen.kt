@@ -72,7 +72,7 @@ fun DetoxScreen() {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         ModeHeader(
             "Modo detox", on,
-            "Cambia tu pantalla de inicio por una lista de texto con pocas apps, en blanco y negro.",
+            "Cambia tu pantalla de inicio por una lista de texto con pocas apps.",
         ) {
             Modes.setDetox(context, !on)
             if (!on && Launchers.isDefaultHome(context)) Launchers.goHome(context)
@@ -99,13 +99,6 @@ fun DetoxScreen() {
             }
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = { showPicker = true }) { Text("Elegir apps") }
-        }
-
-        Section("Que hace este modo") {
-            SwitchRow(
-                "Blanco y negro", Prefs.detoxGrayscale,
-                warning = if (!Grayscale.hasPermission(context)) "Falta un permiso de una sola vez. Ver pestaña Permisos." else null,
-            ) { Prefs.detoxGrayscale = it; if (Prefs.detoxMode) Modes.apply(context) }
         }
 
         if (isHome) {

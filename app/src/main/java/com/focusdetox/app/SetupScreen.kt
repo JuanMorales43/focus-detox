@@ -29,7 +29,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 
-const val ADB_COMMAND = "adb shell pm grant com.focusdetox.app android.permission.WRITE_SECURE_SETTINGS"
 
 @Composable
 private fun PermissionItem(title: String, ok: Boolean, explanation: String, action: String?, onAction: () -> Unit) {
@@ -51,7 +50,6 @@ private fun PermissionItem(title: String, ok: Boolean, explanation: String, acti
 fun SetupScreen() {
     val context = LocalContext.current
     refreshTick()
-    val clipboard = LocalClipboardManager.current
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     val requestHome = rememberHomeRoleRequest()
 
@@ -71,26 +69,6 @@ fun SetupScreen() {
             "Permitir",
         ) {
             if (Build.VERSION.SDK_INT >= 33) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-
-        Section("Blanco y negro (solo modo detox)") {
-            val ok = Grayscale.hasPermission(context)
-            Text(
-                if (ok) "Listo" else "Falta",
-                color = if (ok) Color(0xFFB9F6CA) else Warn,
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            Hint(
-                "Solo hace falta si quieres el inicio minimalista en blanco y negro. Android no deja que una app cambie la pantalla a blanco y negro sin un permiso especial que " +
-                    "solo se da desde un computador, una unica vez. Conecta el telefono por USB con la depuracion " +
-                    "USB activada y ejecuta este comando (la guia explica paso a paso):"
-            )
-            Spacer(Modifier.height(6.dp))
-            SelectionContainer {
-                Text(ADB_COMMAND, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
-            }
-            Spacer(Modifier.height(6.dp))
-            OutlinedButton(onClick = { clipboard.setText(AnnotatedString(ADB_COMMAND)) }) { Text("Copiar comando") }
         }
 
         PermissionItem(

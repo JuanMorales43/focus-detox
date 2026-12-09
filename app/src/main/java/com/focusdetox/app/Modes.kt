@@ -2,7 +2,7 @@ package com.focusdetox.app
 
 import android.content.Context
 
-/** Enciende y apaga los modos y aplica sus efectos (blanco y negro, No molestar). */
+/** Enciende y apaga el modo detox. */
 object Modes {
     fun setDetox(c: Context, on: Boolean) {
         Prefs.detoxMode = on
@@ -11,10 +11,8 @@ object Modes {
 
     /** Vuelve a calcular que debe estar encendido segun los modos activos. */
     fun apply(c: Context) {
-        val wantGray = Prefs.detoxMode && Prefs.detoxGrayscale
-        if (wantGray) {
-            if (Grayscale.set(c, true)) Prefs.grayOwned = true
-        } else if (Prefs.grayOwned) {
+        // Versiones anteriores ponian la pantalla en blanco y negro: si quedo asi, se restaura.
+        if (Prefs.grayOwned) {
             Grayscale.set(c, false)
             Prefs.grayOwned = false
         }
